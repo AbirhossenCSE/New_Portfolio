@@ -3,8 +3,10 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import dns from "dns";
-// Force Node.js to use Google's public DNS servers for resolving MongoDB's SRV records
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+// Force Node.js to use Google's public DNS servers locally when ISP DNS breaks MongoDB SRV
+if (!process.env.VERCEL) {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 
 import express from "express";
 import cors from "cors";
@@ -22,14 +24,30 @@ import educationRoutes from "./routes/education";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust Vercel / reverse proxy headers so express-rate-limit reads client IP accurately
+app.set("trust proxy", 1);
+
 // Security headers with Helmet
 app.use(helmet());
 
-// CORS configuration - support FRONTEND_URL env, comma-separated origins, wildcard, and localhost dev servers
+// CORS configuration - support FRONTEND_URL env, custom domain, Vercel previews, and localhost
+const DEFAULT_ALLOWED_ORIGINS = [
+  "https://abirhossen.online",
+  "https://www.abirhossen.online",
+  "https://abir-portfolio-rho.vercel.app",
+];
+
 const frontendUrl = process.env.FRONTEND_URL;
-const allowedOrigins = frontendUrl
+const envOrigins = frontendUrl
   ? frontendUrl.split(",").map((url) => url.trim()).filter(Boolean)
   : [];
+
+const allowedOrigins = Array.from(
+  new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]),
+);
+
+const vercelPreviewRegex =
+  /^https:\/\/abir-portfolio(-[a-z0-9-]+)?\.vercel\.app$/;
 
 app.use(
   cors({
@@ -50,11 +68,12 @@ app.use(
         return callback(null, true);
       }
 
-      // Check if origin matches any allowed origin (ignoring trailing slash)
+      // Check if origin matches any allowed origin (ignoring trailing slash) or Vercel preview
       const originClean = origin.replace(/\/$/, "");
-      const isAllowed = allowedOrigins.some(
-        (allowed) => allowed.replace(/\/$/, "") === originClean,
-      );
+      const isAllowed =
+        allowedOrigins.some(
+          (allowed) => allowed.replace(/\/$/, "") === originClean,
+        ) || vercelPreviewRegex.test(originClean);
 
       if (isAllowed) {
         return callback(null, true);
@@ -80,6 +99,11 @@ app.use("/api/skills", skillRoutes);
 app.use("/api/experience", experienceRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/education", educationRoutes);
+
+// Root endpoint
+app.get("/", (req, res) => {
+  res.status(200).json({ status: "ok", message: "Portfolio API is running" });
+});
 
 // Health check endpoint
 app.get("/health", (req, res) => {

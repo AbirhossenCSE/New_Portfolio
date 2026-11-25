@@ -78,7 +78,10 @@ export function About() {
           <p className="text-sm text-muted-foreground">
             The portfolio server might be offline or failed to respond.
           </p>
-          <Button onClick={() => refetch()} className="cursor-pointer rounded-xl">
+          <Button
+            onClick={() => refetch()}
+            className="cursor-pointer rounded-xl"
+          >
             <RefreshCw className="h-4 w-4 mr-2" /> Retry Connection
           </Button>
         </div>
@@ -205,7 +208,11 @@ export function About() {
                     asChild
                     className="w-full sm:w-auto justify-center cursor-pointer rounded-xl bg-gradient-primary text-primary-foreground shadow-soft hover:shadow-lift transition-all duration-300 px-6 py-5 font-semibold text-sm"
                   >
-                    <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={profile.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <Download className="h-4 w-4 mr-2" /> Download Resume
                     </a>
                   </Button>

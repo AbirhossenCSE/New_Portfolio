@@ -205,7 +205,9 @@ const OrbitingSkillItem = memo(
       >
         <div
           className={`relative w-full h-full p-2.5 bg-card/90 border border-border/80 backdrop-blur-md rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer text-xl ${
-            isHovered ? "scale-125 border-primary shadow-lift" : "shadow-soft hover:border-primary/50"
+            isHovered
+              ? "scale-125 border-primary shadow-lift"
+              : "shadow-soft hover:border-primary/50"
           }`}
           style={{
             color: itemColor,

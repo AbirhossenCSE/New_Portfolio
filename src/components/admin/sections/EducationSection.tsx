@@ -485,7 +485,8 @@ export default function EducationSection() {
               />
               <p className="text-[11px] text-muted-foreground flex items-center gap-1 pt-1">
                 <HelpCircle className="w-3 h-3 text-primary shrink-0" />
-                Write each achievement or detail on a new line to render them as clean bullet points on your website.
+                Write each achievement or detail on a new line to render them as
+                clean bullet points on your website.
               </p>
             </div>
             <DialogFooter className="pt-4">

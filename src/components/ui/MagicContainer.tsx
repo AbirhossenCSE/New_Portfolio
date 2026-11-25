@@ -28,7 +28,7 @@ export const MagicContainer: React.FC<MagicContainerProps> = ({
       ref={containerRef}
       className={cn(
         "relative rounded-3xl p-[1px] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift",
-        className
+        className,
       )}
       style={{
         background: isHovered

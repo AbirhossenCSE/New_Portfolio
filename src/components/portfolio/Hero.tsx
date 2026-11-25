@@ -240,7 +240,9 @@ export function Hero() {
             <p className="text-xl font-extrabold text-foreground">
               <AnimatedCounter to={projectsNum} suffix={projectsSuffix} />
             </p>
-            <p className="text-[11px] font-medium text-muted-foreground">Projects Done</p>
+            <p className="text-[11px] font-medium text-muted-foreground">
+              Projects Done
+            </p>
           </motion.div>
 
           <motion.div
@@ -251,7 +253,9 @@ export function Hero() {
             <p className="text-xl font-extrabold text-foreground">
               <AnimatedCounter to={yearsNum} suffix={yearsSuffix} />
             </p>
-            <p className="text-[11px] font-medium text-muted-foreground">Years Experience</p>
+            <p className="text-[11px] font-medium text-muted-foreground">
+              Years Experience
+            </p>
           </motion.div>
         </motion.div>
       </div>

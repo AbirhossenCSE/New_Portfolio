@@ -26,7 +26,11 @@ const AdminAuthContext = createContext<AdminAuthContextType | undefined>(
 
 // Helper for managing the JWT token cookie
 const setTokenCookie = (val: string) => {
-  document.cookie = `admin_token=${val}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax; Secure`;
+  const secureFlag =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+  document.cookie = `admin_token=${val}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax${secureFlag}`;
 };
 
 const clearTokenCookie = () => {

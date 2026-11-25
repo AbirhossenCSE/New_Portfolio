@@ -3,6 +3,7 @@
 .env.development
 .env.production
 node_modules
+server
 .output
 .vinxi
 .tanstack

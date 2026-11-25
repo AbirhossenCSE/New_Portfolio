@@ -97,22 +97,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           content: "Abir Hossen — Full-Stack Developer",
         },
         {
-          name: "description",
-          content:
-            "Abir Hossen is a full-stack developer specializing in React, Node.js, Express, and MongoDB — building modern, scalable, performance-driven web applications.",
-        },
-        {
-          property: "og:description",
-          content:
-            "Abir Hossen is a full-stack developer specializing in React, Node.js, Express, and MongoDB — building modern, scalable, performance-driven web applications.",
-        },
-        {
           name: "twitter:description",
           content:
             "Abir Hossen is a full-stack developer specializing in React, Node.js, Express, and MongoDB — building modern, scalable, performance-driven web applications.",
         },
-        { property: "og:image", content: "/og-image.png" },
-        { name: "twitter:image", content: "/og-image.png" },
+        { property: "og:image", content: "/abir-home.png" },
+        { name: "twitter:image", content: "/abir-home.png" },
       ],
       links: [
         {

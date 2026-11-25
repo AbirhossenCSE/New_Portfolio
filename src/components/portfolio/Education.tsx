@@ -122,7 +122,10 @@ const EducationTimelineItem = memo(function EducationTimelineItem({
             >
               <ul className="space-y-2.5">
                 {bulletPoints.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 sm:gap-3 group/pt">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 sm:gap-3 group/pt"
+                  >
                     <span className="w-1.5 h-1.5 bg-primary/80 rounded-full mt-2 shrink-0 group-hover/pt:scale-125 transition-transform" />
                     <span className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
                       {pt}.
@@ -158,12 +161,12 @@ export function Education() {
     },
   });
 
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(
-    () => new Set(education.map((e) => e._id)),
+  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(
+    () => new Set(),
   );
 
   const handleToggle = useCallback((id: string) => {
-    setExpandedIds((prev) => {
+    setCollapsedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
         next.delete(id);
@@ -214,7 +217,10 @@ export function Education() {
           <p className="text-sm text-muted-foreground">
             The portfolio server might be offline or failed to respond.
           </p>
-          <Button onClick={() => refetch()} className="cursor-pointer rounded-xl">
+          <Button
+            onClick={() => refetch()}
+            className="cursor-pointer rounded-xl"
+          >
             <RefreshCw className="h-4 w-4 mr-2" /> Retry Connection
           </Button>
         </div>
@@ -234,7 +240,7 @@ export function Education() {
         <div className="relative mt-8 md:mt-10">
           <div className="space-y-2">
             {education.map((edu, i) => {
-              const isExpanded = expandedIds.has(edu._id) || expandedIds.size === 0;
+              const isExpanded = !collapsedIds.has(edu._id);
               return (
                 <Reveal key={edu._id || edu.degree} delay={i * 0.06}>
                   <EducationTimelineItem

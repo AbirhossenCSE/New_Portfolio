@@ -101,7 +101,8 @@ const ExperienceTimelineItem = memo(function ExperienceTimelineItem({
                   </h3>
                   {item.current && (
                     <Badge className="bg-primary/15 text-primary border-primary/30 text-[10px] sm:text-[11px] px-2 py-0.5 font-medium">
-                      <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1 inline-block" /> Current
+                      <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1 inline-block" />{" "}
+                      Current
                     </Badge>
                   )}
                 </div>
@@ -111,7 +112,9 @@ const ExperienceTimelineItem = memo(function ExperienceTimelineItem({
                     <Building2 className="w-3.5 h-3.5 mr-1 text-primary/80 shrink-0 inline-block" />
                     {item.company}
                   </span>
-                  <span className="text-xs text-border hidden xs:inline">•</span>
+                  <span className="text-xs text-border hidden xs:inline">
+                    •
+                  </span>
                   <Badge
                     variant="outline"
                     className="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 border-border/70 text-muted-foreground bg-muted/20 font-medium"
@@ -142,7 +145,10 @@ const ExperienceTimelineItem = memo(function ExperienceTimelineItem({
             >
               <ul className="space-y-2.5">
                 {bulletPoints.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 sm:gap-3 group/pt">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 sm:gap-3 group/pt"
+                  >
                     <span className="w-1.5 h-1.5 bg-primary/80 rounded-full mt-2 shrink-0 group-hover/pt:scale-125 transition-transform" />
                     <span className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
                       {pt}.
@@ -193,12 +199,12 @@ export function Experience() {
     },
   });
 
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(
-    () => new Set(experiences.map((exp) => exp._id || `${exp.company}-${exp.role}`))
+  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(
+    () => new Set(),
   );
 
   const handleToggle = useCallback((id: string) => {
-    setExpandedIds((prev) => {
+    setCollapsedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
         next.delete(id);
@@ -249,7 +255,10 @@ export function Experience() {
           <p className="text-sm text-muted-foreground">
             {(error as Error).message}
           </p>
-          <Button onClick={() => refetch()} className="cursor-pointer rounded-xl">
+          <Button
+            onClick={() => refetch()}
+            className="cursor-pointer rounded-xl"
+          >
             <RefreshCw className="h-4 w-4 mr-2" /> Retry Connection
           </Button>
         </div>
@@ -275,8 +284,7 @@ export function Experience() {
             <div className="space-y-2">
               {experiences.map((job, i) => {
                 const id = job._id || `${job.company}-${job.role}`;
-                const isExpanded =
-                  expandedIds.has(id) || expandedIds.size === 0;
+                const isExpanded = !collapsedIds.has(id);
 
                 return (
                   <Reveal key={id} delay={i * 0.06}>

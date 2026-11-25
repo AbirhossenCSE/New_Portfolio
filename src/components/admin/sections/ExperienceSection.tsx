@@ -139,7 +139,7 @@ export default function ExperienceSection() {
     setExpDesc(
       e.responsibilities && e.responsibilities.length > 0
         ? e.responsibilities.join("\n")
-        : e.description
+        : e.description,
     );
     setExpSkills(e.skills ? e.skills.join(", ") : "");
     setExpOrder(String(e.order));
@@ -190,7 +190,8 @@ export default function ExperienceSection() {
           <div>
             <h2 className="text-xl font-bold tracking-tight">Work History</h2>
             <p className="text-sm text-muted-foreground">
-              Manage and structure your professional employment entries and key points
+              Manage and structure your professional employment entries and key
+              points
             </p>
           </div>
         </div>
@@ -363,7 +364,8 @@ export default function ExperienceSection() {
               {editingExperience ? "Edit Experience" : "Add New Experience"}
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
-              Document key details, responsibilities (bullet points), and skills.
+              Document key details, responsibilities (bullet points), and
+              skills.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleExperienceSubmit} className="space-y-4 mt-2">
@@ -458,7 +460,8 @@ export default function ExperienceSection() {
               />
               <p className="text-[11px] text-muted-foreground flex items-center gap-1 pt-1">
                 <HelpCircle className="w-3 h-3 text-primary shrink-0" />
-                Write each key responsibility on a new line to display them as bullet points on your website.
+                Write each key responsibility on a new line to display them as
+                bullet points on your website.
               </p>
             </div>
 
@@ -473,7 +476,8 @@ export default function ExperienceSection() {
                 className="rounded-xl"
               />
               <p className="text-[11px] text-muted-foreground pt-0.5">
-                Comma-separated list of tech tags to display as badges under this role.
+                Comma-separated list of tech tags to display as badges under
+                this role.
               </p>
             </div>
 

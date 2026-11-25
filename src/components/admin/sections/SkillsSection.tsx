@@ -394,7 +394,10 @@ export default function SkillsSection() {
                           </div>
 
                           {(() => {
-                            const SkillIcon = getSkillIcon(skill.icon, skill.name);
+                            const SkillIcon = getSkillIcon(
+                              skill.icon,
+                              skill.name,
+                            );
                             return (
                               <div className="flex items-center gap-3 flex-1 min-w-0">
                                 <div className="h-9 w-9 rounded-xl bg-primary/10 border border-primary/20 grid place-items-center text-primary shrink-0">

@@ -43,9 +43,9 @@ import {
   SiDjango,
   SiSpringboot,
 } from "react-icons/si";
-import { Code } from "lucide-react";
+import { Code, type LucideIcon } from "lucide-react";
 
-export const TECH_ICON_MAP: Record<string, IconType | any> = {
+export const TECH_ICON_MAP: Record<string, IconType | LucideIcon> = {
   React: SiReact,
   "Next.js": SiNextdotjs,
   TypeScript: SiTypescript,
@@ -93,7 +93,10 @@ export const TECH_ICON_MAP: Record<string, IconType | any> = {
 
 export const SKILL_ICON_NAMES = Object.keys(TECH_ICON_MAP);
 
-export function getSkillIcon(iconName?: string, skillName?: string): IconType | any {
+export function getSkillIcon(
+  iconName?: string,
+  skillName?: string,
+): IconType | LucideIcon {
   // 1. Explicit icon selected by name
   if (iconName && TECH_ICON_MAP[iconName]) {
     return TECH_ICON_MAP[iconName];

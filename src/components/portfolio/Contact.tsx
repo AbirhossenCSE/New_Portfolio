@@ -11,46 +11,48 @@ import {
   Send,
   CheckCircle2,
 } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { useProfile } from "@/hooks/useProfile";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "./SectionHeading";
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: profile.phone,
-    href: `tel:${profile.phoneIntl}`,
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: profile.phone,
-    href: profile.whatsapp,
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: profile.location,
-    href: undefined,
-  },
-];
-
-const socials = [
-  { icon: Linkedin, href: profile.socials.linkedin, label: "LinkedIn" },
-  { icon: Github, href: profile.socials.github, label: "GitHub" },
-  { icon: Facebook, href: profile.socials.facebook, label: "Facebook" },
-];
 
 const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export function Contact() {
+  const { profile } = useProfile();
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: "Email",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+    },
+    {
+      icon: Phone,
+      label: "Phone",
+      value: profile.phone,
+      href: `tel:${profile.phoneIntl}`,
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: profile.phone,
+      href: profile.whatsapp,
+    },
+    {
+      icon: MapPin,
+      label: "Location",
+      value: profile.location,
+      href: undefined,
+    },
+  ];
+
+  const socials = [
+    { icon: Linkedin, href: profile.socials.linkedin, label: "LinkedIn" },
+    { icon: Github, href: profile.socials.github, label: "GitHub" },
+    { icon: Facebook, href: profile.socials.facebook, label: "Facebook" },
+  ];
+
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

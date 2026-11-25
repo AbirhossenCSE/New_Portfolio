@@ -66,8 +66,8 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.216 0.031 264.5);
 
-  --primary: #FF9933;
-  --primary-foreground: #FFFFFF;
+  --primary: #ff9933;
+  --primary-foreground: #ffffff;
 
   --secondary: oklch(0.968 0.007 247.9);
   --secondary-foreground: oklch(0.216 0.031 264.5);
@@ -75,7 +75,7 @@
   --muted: oklch(0.968 0.007 247.9);
   --muted-foreground: oklch(0.52 0.03 257.4);
 
-  --accent: #FFB366;
+  --accent: #ffb366;
   --accent-foreground: oklch(0.145 0.02 260);
 
   --destructive: oklch(0.577 0.245 27.325);
@@ -83,33 +83,31 @@
 
   --border: oklch(0.923 0.008 255.5);
   --input: oklch(0.923 0.008 255.5);
-  --ring: #FF9933;
+  --ring: #ff9933;
 
-  --chart-1: #FF9933;
-  --chart-2: #FFB366;
+  --chart-1: #ff9933;
+  --chart-2: #ffb366;
   --chart-3: oklch(0.398 0.07 227.4);
   --chart-4: oklch(0.828 0.189 84.4);
   --chart-5: oklch(0.769 0.188 70.1);
 
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.216 0.031 264.5);
-  --sidebar-primary: #FF9933;
-  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-primary: #ff9933;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.968 0.007 247.9);
   --sidebar-accent-foreground: oklch(0.216 0.031 264.5);
   --sidebar-border: oklch(0.923 0.008 255.5);
-  --sidebar-ring: #FF9933;
+  --sidebar-ring: #ff9933;
 
   /* Custom design tokens */
-  --gradient-primary: linear-gradient(135deg,
-      #FF9933,
-      #E67E22);
-  --gradient-subtle: linear-gradient(180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 153, 51, 0.07) 100%);
-  --gradient-text: linear-gradient(120deg,
-      #FF9933,
-      #FFB84D);
+  --gradient-primary: linear-gradient(135deg, #ff9933, #e67e22);
+  --gradient-subtle: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 153, 51, 0.07) 100%
+  );
+  --gradient-text: linear-gradient(120deg, #ff9933, #ffb84d);
   --shadow-soft:
     0 1px 2px oklch(0.216 0.031 264.5 / 0.04),
     0 8px 24px oklch(0.216 0.031 264.5 / 0.06);
@@ -132,8 +130,8 @@
   --popover: oklch(0.24 0.03 264.5);
   --popover-foreground: oklch(0.97 0.005 247.9);
 
-  --primary: #FF9933;
-  --primary-foreground: #FFFFFF;
+  --primary: #ff9933;
+  --primary-foreground: #ffffff;
 
   --secondary: oklch(0.28 0.03 264.5);
   --secondary-foreground: oklch(0.97 0.005 247.9);
@@ -141,7 +139,7 @@
   --muted: oklch(0.28 0.03 264.5);
   --muted-foreground: oklch(0.7 0.03 257.4);
 
-  --accent: #FFB366;
+  --accent: #ffb366;
   --accent-foreground: oklch(0.16 0.02 260);
 
   --destructive: oklch(0.704 0.191 22.216);
@@ -149,20 +147,22 @@
 
   --border: oklch(1 0 0 / 0.09);
   --input: oklch(1 0 0 / 0.12);
-  --ring: #FF9933;
+  --ring: #ff9933;
 
   --sidebar: oklch(0.24 0.03 264.5);
   --sidebar-foreground: oklch(0.97 0.005 247.9);
-  --sidebar-primary: #FF9933;
-  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-primary: #ff9933;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.28 0.03 264.5);
   --sidebar-accent-foreground: oklch(0.97 0.005 247.9);
   --sidebar-border: oklch(1 0 0 / 0.09);
-  --sidebar-ring: #FF9933;
+  --sidebar-ring: #ff9933;
 
-  --gradient-subtle: linear-gradient(180deg,
-      rgba(30, 27, 38, 0) 0%,
-      rgba(255, 153, 51, 0.12) 100%);
+  --gradient-subtle: linear-gradient(
+    180deg,
+    rgba(30, 27, 38, 0) 0%,
+    rgba(255, 153, 51, 0.12) 100%
+  );
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px oklch(0 0 0 / 0.35);
   --shadow-lift: 0 10px 40px -12px rgba(255, 153, 51, 0.45);
   --shadow-card:
@@ -225,7 +225,6 @@
 
 /* Blob animation */
 @keyframes blob-float {
-
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -245,7 +244,6 @@
 }
 
 @keyframes float-slow {
-
   0%,
   100% {
     transform: translateY(0);
