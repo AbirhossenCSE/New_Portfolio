@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type {} from "@tanstack/react-start";
+import type { } from "@tanstack/react-start";
 
-const BASE_URL = "https://www.abirhossen.online";
+// const BASE_URL = "https://www.abirhossen.online";
+const BASE_URL = "https://abir-portfolio-rho.vercel.app";
 
 interface SitemapEntry {
   path: string;
